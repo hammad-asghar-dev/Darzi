@@ -1,0 +1,27 @@
+# Installed packages and build output
+node_modules/
+.expo/
+dist/
+web-build/
+*.apk
+*.aab
+
+# Submission zips (submitted separately)
+*.zip
+
+# Secrets and private keys: never upload
+.env*
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Local tool and system files
+.claude/settings.local.json
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
