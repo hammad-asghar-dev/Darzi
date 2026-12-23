@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tailors | Darzi</title>
+  <meta name="description" content="Tailor shops in Pakistan. Compare rating, city and price.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/file-check.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="navbar" class="navbar"><div class="container"></div></header>
+  <main id="main" class="container page">
+    <h1>Tailors</h1>
+    <form class="toolbar" id="filter-form">
+      <div><label for="q">Shop name</label><input class="input" type="search" id="q" autocomplete="off"></div>
+      <div><label for="city">City</label><select class="input" id="city"><option value="">All cities</option></select></div>
+      <div><label for="specialty">Stitches</label><select class="input" id="specialty"><option value="">Everything</option></select></div>
+      <div><label for="sort">Sort by</label><select class="input" id="sort"><option value="rating">Rating</option><option value="price">Price, low to high</option></select></div>
+    </form>
+    <h2 class="visually-hidden">Results</h2>
+    <p id="count" class="muted" role="status"></p>
+    <div id="results"></div>
+  </main>
+  <footer id="footer" class="site-footer"></footer>
+  <script type="module" src="js/pages/tailors.js"></script>
+</body>
+</html>

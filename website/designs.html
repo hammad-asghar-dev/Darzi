@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designs | Darzi</title>
+  <meta name="description" content="Kurtas, suits, bridal wear, kids clothes and waistcoats you can order.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/file-check.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="navbar" class="navbar"><div class="container"></div></header>
+  <main id="main" class="container page">
+    <h1>Designs</h1>
+    <div class="browse">
+      <!-- HCI: flexibility - search, filters and sorting to reach a design quickly -->
+      <details class="filters" id="filters" open>
+        <summary>Search and filters</summary>
+        <form id="filter-form">
+          <div class="field"><label for="q">Search</label>
+            <input class="input" type="search" id="q" placeholder="For example kurta" autocomplete="off"></div>
+          <fieldset class="field"><legend>Type</legend><div class="chips" id="categories"></div></fieldset>
+          <fieldset class="field"><legend>Price in rupees</legend>
+            <div class="two"><div><label class="small" for="min">From</label><input class="input" type="number" id="min" min="0" step="100" inputmode="numeric"></div>
+              <div><label class="small" for="max">To</label><input class="input" type="number" id="max" min="0" step="100" inputmode="numeric"></div></div>
+            <p class="field-error" id="max-error"></p></fieldset>
+          <div class="field"><label for="days">Ready in</label>
+            <select class="input" id="days"><option value="">Any time</option><option value="7">7 days or less</option><option value="14">14 days or less</option></select></div>
+        </form>
+      </details>
+      <section aria-labelledby="h-results">
+        <h2 class="visually-hidden" id="h-results">Results</h2>
+        <div class="results-bar"><p id="count" role="status"></p>
+          <div class="sort"><label for="sort">Sort by</label>
+            <select class="input" id="sort"><option value="popular">Popular</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="fast">Fastest</option></select></div></div>
+        <div class="chips active-filters" id="active"></div>
+        <div id="results"></div>
+      </section>
+    </div>
+  </main>
+  <footer id="footer" class="site-footer"></footer>
+  <script type="module" src="js/pages/designs.js"></script>
+</body>
+</html>

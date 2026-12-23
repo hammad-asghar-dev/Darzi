@@ -23,6 +23,15 @@ export const MEASUREMENT_FIELDS = [
   { key: "inseam",        label: "Inseam",         image: "inseam",         help: "Crotch to ankle",                              adult: [24, 36], kids: [8, 30] }
 ];
 
+// Choices on the customize page. HCI: Hick's law - only a few options in each group.
+export const OPTION_GROUPS = [
+  { key: "collar",  label: "Collar",  choices: ["Band", "Classic", "Sherwani"] },
+  { key: "cuffs",   label: "Cuffs",   choices: ["Plain", "Button", "Kurta style"] },
+  { key: "pockets", label: "Pockets", choices: ["None", "Side", "Front"] }
+];
+export const sizeTypeFor = (design) => design.category === "Kids" ? "kids" : "adult";
+export const shopIsFull = (shop) => ordersUsed(shop) >= PLANS[shop.plan].orders;
+
 // Price of an order. Same sum as validPrice() in firestore.rules.
 export function orderPrice(basePrice, options, deliveryMethod) {
   const extras = (options.fabricSource === "tailor" ? EXTRA_PRICES.tailorFabric : 0)

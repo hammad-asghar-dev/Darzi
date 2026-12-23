@@ -40,7 +40,7 @@ export async function currentSession() {
 }
 
 export function homeFor(profile) {
-  return ["shop_owner", "super_admin"].includes(profile.role) ? "dashboard.html" : "home.html";
+  return { shop_owner: "dashboard.html", super_admin: "seed.html" }[profile.role] || "home.html";
 }
 
 // Only allows a page of this website, so a bad link cannot send people to another site after login

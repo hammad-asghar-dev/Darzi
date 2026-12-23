@@ -5,7 +5,7 @@ import { setupPage, toastOnNextPage, askUser, setBusy, setFieldError, icon, esc 
 
 const $ = (id) => document.getElementById(id);
 const next = safeNext(new URLSearchParams(location.search).get("next"));
-const goTo = (profile) => location.replace((profile.role === "customer" && next) || homeFor(profile));
+const goTo = (profile) => location.replace((profile.role !== "shop_owner" && next) || homeFor(profile));
 
 /* ---------- Tabs ---------- */
 const tabs = [$("tab-login"), $("tab-signup")];

@@ -119,6 +119,49 @@ export async function getInvoices(shopId) {
   return listOf(await getDocs(query(collection(db, "shops", shopId, "invoices"), orderBy("date", "desc"))));
 }
 
+/* ---------- Example data (admin only, see seed.html) ---------- */
+export async function loadDemoData(adminUid, shops, designs) {
+  const batch = writeBatch(db);
+  for (const { id, ...shop } of shops) {
+    const shopRef = doc(db, "shops", id);
+    const stars = shop.sampleReviews.map((r) => r.stars);
+    batch.set(shopRef, {
+      ...shop, ownerUid: adminUid, logoUrl: "", planRenewsAt: nextMonth(),
+      priceFrom: Math.min(...designs.filter((d) => d.shopId === id).map((d) => d.basePrice)),
+      rating: stars.reduce((a, b) => a + b, 0) / stars.length, reviewCount: stars.length,
+      ordersThisMonth: 0, monthKey: monthKey(), isDemo: true, createdAt: serverTimestamp()
+    });
+    batch.set(doc(shopRef, "invoices", "first"), invoice(shop.plan));
+  }
+  for (const { id, ...design } of designs) {
+    const shopName = shops.find((s) => s.id === design.shopId).name;
+    batch.set(doc(db, "designs", id), { ...design, shopName, isDemo: true, createdAt: serverTimestamp() });
+  }
+  return batch.commit();
+}
+// Finds everything that belongs to the example shops. Real shops are never included.
+export async function findDemoData() {
+  const demo = (name) => getDocs(query(collection(db, name), where("isDemo", "==", true)));
+  const [shops, designs] = await Promise.all([demo("shops"), demo("designs")]);
+  const perShop = await Promise.all(shops.docs.flatMap((s) => [
+    getDocs(query(collection(db, "orders"), where("shopId", "==", s.id))),
+    getDocs(collection(s.ref, "invoices"))
+  ]));
+  const refs = (snaps) => snaps.flatMap((snap) => snap.docs.map((x) => x.ref));
+  return {
+    shops: refs([shops]), designs: refs([designs]),
+    orders: refs(perShop.filter((_, i) => i % 2 === 0)), invoices: refs(perShop.filter((_, i) => i % 2 === 1))
+  };
+}
+export async function clearDemoData({ orders, invoices, designs, shops }) {
+  const all = [...orders, ...invoices, ...designs, ...shops];    // shops last, so a failed try can be repeated
+  for (let i = 0; i < all.length; i += 400) {                    // Firestore saves at most 500 changes at once
+    const batch = writeBatch(db);
+    all.slice(i, i + 400).forEach((ref) => batch.delete(ref));
+    await batch.commit();
+  }
+}
+
 /* ---------- Orders ---------- */
 // Saves the order and raises the shop's monthly count together. Prices come from the database, not the page.
 export async function placeOrder(customer, { designId, measurements, options, delivery }) {

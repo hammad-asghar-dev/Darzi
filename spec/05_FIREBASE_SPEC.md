@@ -37,6 +37,7 @@ logoUrl, coverUrl, rating: number, reviewCount: number,
 plan: "free" | "basic" | "pro", planRenewsAt: timestamp,
 ordersThisMonth: number, monthKey: "2027-01",
 openingHours: string, createdAt,
+sampleReviews: [{ name, stars, text }],   // seeded shops only; the rating is their average
 isDemo: boolean              // true only for seeded shops
 ```
 Subcollection `shops/{shopId}/invoices/{id}`: `plan, amount, date, status: "Paid (demo)"`.
@@ -55,7 +56,8 @@ isDemo: boolean              // true only for seeded designs
 orderNo: "DZ-482913", customerUid, customerName, shopId, shopName,
 design: { id, title, image, basePrice, deliveryDays },   // snapshot
 measurements: { label, sizeType, neck, chest, … },        // snapshot
-options: { fabricSource: "own" | "tailor", collar, cuffs, pockets,
+options: { fabricSource: "own" | "tailor", fabric: string | null,   // fabric is chosen only when the tailor provides it
+           collar, cuffs, pockets,
            stitching: "standard" | "premium", notes },
 delivery: { method: "pickup" | "delivery", address, city, phone, readyBy },
 payment: "COD",

@@ -1,5 +1,6 @@
 // Parts shared by every page: menu, footer, messages, dialogs, cards and loading states.
-import { currentSession, homeFor, logOut } from "./auth.js";
+import { currentSession, homeFor, logOut, requireRole } from "./auth.js";
+import { STATUSES, EXTRA_PRICES, OPTION_GROUPS } from "./config.js";
 
 /* ---------- Small helpers ---------- */
 // Makes text from users safe to place inside a page
@@ -7,6 +8,14 @@ export function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 export const rupees = (amount) => "Rs " + Number(amount).toLocaleString("en-PK");
+export const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+// Dates like "5 Jan 2027". Takes a Firestore time or a plain "2027-01-05".
+export function dateText(value, withTime = false) {
+  if (!value) return "";
+  const date = value.toDate ? value.toDate() : new Date(value + "T00:00");
+  const day = date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return withTime ? `${day}, ${date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}` : day;
+}
 
 // Photos: only https links, and Unsplash photos are asked for in the size we need so pages load fast
 export function photo(url, width) {
@@ -21,6 +30,13 @@ const ICONS = {
   x: '<path d="M18 6 6 18M6 6l12 12"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+  search: '<path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/>',
+  received: '<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+  cutting: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+  stitching: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23"/>',
+  ready: '<path d="M12 22V12M16 17l2 2 4-4"/><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753M3.29 7 12 12l8.71-5M7.5 4.27l8.997 5.148"/>',
+  delivered: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  cancelled: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>',
   star: '<path d="m12 2 3.100 6.300 6.900 1-5 4.900 1.200 6.800-6.200-3.200L5.800 21 7 14.200 2 9.300l6.900-1Z"/>'
 };
 export function icon(name, size = 20) {
@@ -72,7 +88,7 @@ export async function setupPage(session) {
   const account = header.querySelector(".nav-account");
   try { session ??= await currentSession(); } catch { session = {}; }   // offline: show the logged-out menu
   if (session.profile) {
-    account.innerHTML = `<a href="${homeFor(session.profile)}">${esc(session.profile.name.split(" ")[0])}'s account</a>
+    account.innerHTML = `${session.profile.role === "customer" ? '<a href="orders.html">My orders</a>' : ""}<a href="${homeFor(session.profile)}">${esc(session.profile.name.split(" ")[0])}'s account</a>
       <button class="link-btn" type="button">Log out</button>`;
     account.querySelector("button").addEventListener("click", async () => {
       await logOut();
@@ -178,4 +194,98 @@ export function shopRow(s) {
       <p class="muted">${esc(s.city)}</p></div>
     <div class="side">${rating}<br>From ${rupees(s.priceFrom)}</div>
   </li>`;
+}
+
+/* ---------- Pages that need a login ---------- */
+// Checks the account, draws the menu and then runs the page. Any loading problem shows "Try again".
+export async function openPage(role, run) {
+  const content = document.getElementById("content");
+  let session;
+  try {
+    session = await requireRole(role);
+    setupPage(session);
+    showSavedToast();
+    if (session.allowed) return await run(session, content);
+    const who = { customer: "customers", shop_owner: "tailor shops", super_admin: "the Darzi admin" }[role];
+    content.innerHTML = stateBox(`This page is for ${who}.`, { href: homeFor(session.profile), text: "Go to your page" });
+  } catch (error) {
+    console.warn(error);
+    if (!session) setupPage({});
+    errorBox(content, "We could not load this page. Check your internet connection.", () => location.reload());
+  }
+}
+
+/* ---------- Order parts ---------- */
+// HCI: status is never shown by colour alone - always icon and word
+export function statusChip(status) {
+  return `<span class="status status-${esc(status.toLowerCase())}">${icon(status.toLowerCase(), 16)}${esc(status)}</span>`;
+}
+export const isActive = (order) => !["Delivered", "Cancelled"].includes(order.status);
+export function orderRow(o) {
+  return `<li class="order-row">
+    <img src="${esc(photo(o.design.image, 160))}" alt="" width="64" height="80">
+    <div class="what"><h3><a href="track.html?id=${encodeURIComponent(o.id)}">${esc(o.design.title)}</a></h3>
+      <p class="muted">${esc(o.shopName)}<br>${esc(o.orderNo)}, ${dateText(o.createdAt) || "today"}</p></div>
+    <p class="cost">${rupees(o.price.total)}</p>
+    <div>${statusChip(o.status)}</div>
+    <span class="link-look" aria-hidden="true">${isActive(o) ? "Track" : "View"}</span>
+  </li>`;
+}
+
+// HCI: visibility of system status - shows where you are in the order. Finished steps are links.
+const ORDER_STEPS = [["Measurements", "measurements.html?order=1"], ["Customize", "customize.html"], ["Checkout", "checkout.html"]];
+export function orderStepper(current) {
+  return `<nav aria-label="Order steps"><ol class="stepper">${ORDER_STEPS.map(([name, href], i) => {
+    const number = `<span class="dot">${i < current ? icon("check", 16) : i + 1}</span>`;
+    if (i < current) return `<li class="done"><a href="${href}">${number}${name}</a></li>`;
+    return `<li${i === current ? ' class="current" aria-current="step"' : ""}>${number}${name}</li>`;
+  }).join("")}</ol></nav>`;
+}
+
+export const factList = (rows) => `<dl class="facts">${rows.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`;
+export function optionRows(options) {
+  return [
+    ["Fabric", options.fabricSource === "tailor" ? "Tailor provides" + (options.fabric ? ` (${options.fabric})` : "") : "I will provide"],
+    ...OPTION_GROUPS.map((g) => [g.label, options[g.key]]),
+    ["Stitching", options.stitching === "premium" ? "Premium" : "Standard"],
+    ...(options.notes ? [["Notes", options.notes]] : [])
+  ];
+}
+export function priceRows(price, options) {
+  return [
+    ["Stitching", rupees(price.base)],
+    ...(options.fabricSource === "tailor" ? [["Fabric from tailor", rupees(EXTRA_PRICES.tailorFabric)]] : []),
+    ...(options.stitching === "premium" ? [["Premium stitching", rupees(EXTRA_PRICES.premiumStitching)]] : []),
+    ...(price.delivery ? [["Home delivery", rupees(price.delivery)]] : [])
+  ];
+}
+export function priceBox(price, options) {
+  return `<div class="price-box">${factList(priceRows(price, options))}<p class="total"><span>Total</span><strong>${rupees(price.total)}</strong></p></div>`;
+}
+
+// Five steps from Received to Delivered, with the time each one happened
+export function timeline(order) {
+  const at = Object.fromEntries(order.statusHistory.map((h) => [h.status, h.at]));
+  const now = STATUSES.indexOf(order.status);
+  return `<ol class="timeline">${STATUSES.map((name, i) => {
+    const state = i < now || order.status === "Delivered" ? "done" : i === now ? "current" : "next";
+    const note = i <= now && at[name] ? dateText(at[name], true) : i <= now ? "Done" : "Not yet";
+    return `<li class="${state}"${i === now ? ' aria-current="step"' : ""}><span class="dot">${icon(name.toLowerCase(), 20)}</span><strong>${name}</strong><span class="when">${note}</span></li>`;
+  }).join("")}</ol>`;
+}
+
+/* ---------- Tabs that work with arrow keys ---------- */
+export function setupTabs(tabs, onChange) {
+  const choose = (tab, focus) => {
+    tabs.forEach((t) => { t.setAttribute("aria-selected", t === tab); t.tabIndex = t === tab ? 0 : -1; });
+    if (focus) tab.focus();
+    onChange(tab);
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => choose(tab));
+    tab.addEventListener("keydown", (e) => {
+      const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (move) choose(tabs[(i + move + tabs.length) % tabs.length], true);
+    });
+  });
 }
