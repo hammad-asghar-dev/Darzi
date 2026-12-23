@@ -2,8 +2,8 @@
 import { db, storeSdk } from "./firebase.js";
 import { PLANS, orderPrice, monthKey, ordersUsed } from "./config.js";
 
-const { collection, doc, getDocFromServer, getDocsFromServer, addDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy,
-        limit, onSnapshot, runTransaction, writeBatch, serverTimestamp, arrayUnion, Timestamp } = storeSdk;
+const { collection, doc, getDocFromServer, getDocsFromServer, query, where, orderBy,
+        limit, onSnapshot, runTransaction, serverTimestamp, arrayUnion, Timestamp } = storeSdk;
 
 // Without internet, Firestore normally answers with an empty list, which would look like "no orders".
 // HCI: honest system status - ask the server itself, and give an error if it does not answer in 12 seconds.
@@ -16,6 +16,23 @@ function inTime(promise) {
 }
 const getDoc = (ref) => inTime(getDocFromServer(ref));
 const getDocs = (ref) => inTime(getDocsFromServer(ref));
+
+// Without internet, a normal Firestore write waits and is sent much later, so the user never hears that it
+// failed and may save twice. A transaction is never kept for later: it reaches the server now, or gives an error.
+// Changes added to one batch are saved together, or not at all.
+function writeBatch() {
+  const steps = [];
+  return {
+    set: (ref, data) => steps.push((tx) => tx.set(ref, data)),
+    update: (ref, data) => steps.push((tx) => tx.update(ref, data)),
+    delete: (ref) => steps.push((tx) => tx.delete(ref)),
+    commit: () => runTransaction(db, async (tx) => steps.forEach((step) => step(tx)))
+  };
+}
+function saveOne(kind, ref, data) { const batch = writeBatch(); batch[kind](ref, data); return batch.commit(); }
+const setDoc = (ref, data) => saveOne("set", ref, data);
+const updateDoc = (ref, data) => saveOne("update", ref, data);
+const deleteDoc = (ref) => saveOne("delete", ref);
 
 // Live updates: calls onData each time the data changes. Gives back a function that stops listening.
 function listen(ref, convert, onData, onError) {
@@ -71,7 +88,7 @@ export async function getShopDesigns(shopId) {
 export async function addDesign(shop, design) {
   const existing = await getShopDesigns(shop.id);
   if (existing.length >= PLANS[shop.plan].designs) throw new Error("design-limit");
-  return addDoc(collection(db, "designs"), {
+  return setDoc(doc(collection(db, "designs")), {
     ...design, shopId: shop.id, shopName: shop.name, popularity: 0, isDemo: false, createdAt: serverTimestamp()
   });
 }
@@ -89,14 +106,21 @@ export async function getShop(id) {
 export function listenToShop(id, onData, onError) {
   return listen(doc(db, "shops", id), oneOf, onData, onError);
 }
-export function updateShop(id, changes) { return updateDoc(doc(db, "shops", id), changes); }
+// The shop name is also stored on each design, so both are changed together
+export async function updateShop(id, changes) {
+  const designs = await getDocs(query(collection(db, "designs"), where("shopId", "==", id)));
+  const batch = writeBatch();
+  batch.update(doc(db, "shops", id), changes);
+  designs.docs.filter((d) => d.data().shopName !== changes.name).forEach((d) => batch.update(d.ref, { shopName: changes.name }));
+  return batch.commit();
+}
 
 const invoice = (plan) => ({ plan, amount: PLANS[plan].price, date: serverTimestamp(), status: "Paid (demo)" });
 
 // Saves the owner, the shop and the first invoice together: either all three are saved or none.
 export async function registerShop(user, ownerName, shop, plan) {
   const shopRef = doc(collection(db, "shops"));
-  const batch = writeBatch(db);
+  const batch = writeBatch();
   batch.set(doc(db, "users", user.uid), {
     name: ownerName, email: user.email, role: "shop_owner", shopId: shopRef.id, phone: shop.phone, createdAt: serverTimestamp()
   });
@@ -110,7 +134,7 @@ export async function registerShop(user, ownerName, shop, plan) {
 }
 export async function changePlan(shopId, plan) {
   const shopRef = doc(db, "shops", shopId);
-  const batch = writeBatch(db);
+  const batch = writeBatch();
   batch.update(shopRef, { plan, planRenewsAt: nextMonth() });
   batch.set(doc(collection(shopRef, "invoices")), invoice(plan));
   return batch.commit();
@@ -121,7 +145,7 @@ export async function getInvoices(shopId) {
 
 /* ---------- Example data (admin only, see seed.html) ---------- */
 export async function loadDemoData(adminUid, shops, designs) {
-  const batch = writeBatch(db);
+  const batch = writeBatch();
   for (const { id, ...shop } of shops) {
     const shopRef = doc(db, "shops", id);
     const stars = shop.sampleReviews.map((r) => r.stars);
@@ -156,7 +180,7 @@ export async function findDemoData() {
 export async function clearDemoData({ orders, invoices, designs, shops }) {
   const all = [...orders, ...invoices, ...designs, ...shops];    // shops last, so a failed try can be repeated
   for (let i = 0; i < all.length; i += 400) {                    // Firestore saves at most 500 changes at once
-    const batch = writeBatch(db);
+    const batch = writeBatch();
     all.slice(i, i + 400).forEach((ref) => batch.delete(ref));
     await batch.commit();
   }

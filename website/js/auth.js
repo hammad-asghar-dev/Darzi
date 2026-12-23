@@ -21,9 +21,13 @@ export function friendlyError(error) {
 }
 
 export async function signUpCustomer(name, email, password) {
+  return createCustomerProfile(await makeLogin(name, email, password), name);
+}
+// For shop registration: only makes the login. The shop itself is saved by registerShop() in db.js.
+export async function makeLogin(name, email, password) {
   const { user } = await authSdk.createUserWithEmailAndPassword(auth, email, password);
-  await authSdk.updateProfile(user, { displayName: name });
-  return createCustomerProfile(user, name);
+  await authSdk.updateProfile(user, { displayName: name }).catch(() => {});   // the name is also saved in the database
+  return user;
 }
 export async function logIn(email, password) {
   const { user } = await authSdk.signInWithEmailAndPassword(auth, email, password);
@@ -40,7 +44,7 @@ export async function currentSession() {
 }
 
 export function homeFor(profile) {
-  return { shop_owner: "dashboard.html", super_admin: "seed.html" }[profile.role] || "home.html";
+  return ["shop_owner", "super_admin"].includes(profile.role) ? "dashboard.html" : "home.html";
 }
 
 // Only allows a page of this website, so a bad link cannot send people to another site after login

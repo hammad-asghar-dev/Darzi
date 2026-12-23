@@ -1,11 +1,14 @@
 // Log in, sign up and password reset
 import { signUpCustomer, logIn, sendReset, currentSession, homeFor, safeNext, friendlyError } from "../auth.js";
 import { createCustomerProfile } from "../db.js";
-import { setupPage, toastOnNextPage, askUser, setBusy, setFieldError, icon, esc } from "../ui.js";
+import { setupPage, toastOnNextPage, askUser, setBusy, icon, esc } from "../ui.js";
+import { checkEmail, checkPassword, atLeast, watchFields, setupPasswords } from "../forms.js";
 
 const $ = (id) => document.getElementById(id);
 const next = safeNext(new URLSearchParams(location.search).get("next"));
-const goTo = (profile) => location.replace((profile.role !== "shop_owner" && next) || homeFor(profile));
+// Shop owners only go back to shop pages; the other pages are for customers
+const fits = (profile) => profile.role !== "shop_owner" || /^(dashboard|billing)\.html/.test(next);
+const goTo = (profile) => location.replace((next && fits(profile)) ? next : homeFor(profile));
 
 /* ---------- Tabs ---------- */
 const tabs = [$("tab-login"), $("tab-signup")];
@@ -34,50 +37,15 @@ function showMessage(text, type = "error") {
 }
 
 /* ---------- Checks. HCI: error prevention ---------- */
-const checkEmail = (v) => !v.trim() ? "Enter your email." :
-  /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "This email does not look right. Example: name@gmail.com";
-const checks = {
+const { check, checkAll } = watchFields({
   "login-email": checkEmail,
   "login-password": (v) => v ? "" : "Enter your password.",
-  "name": (v) => v.trim().length >= 2 ? "" : "Enter your full name.",
+  "name": atLeast(2, "Enter your full name."),
   "email": checkEmail,
-  "password": (v) => v.length >= 8 ? "" : "Your password needs at least 8 characters.",
+  "password": checkPassword,
   "confirm": (v) => !v ? "Type your password again." : v === $("password").value ? "" : "The two passwords are not the same."
-};
-function check(id) {
-  const message = checks[id]($(id).value);
-  setFieldError($(id), message);
-  return !message;
-}
-// A new message would push the button down while it is being pressed, and the press would miss.
-// So while the button is pressed we wait: submitting checks every field anyway.
-let pressingSubmit = false;
-document.querySelectorAll("[type=submit]").forEach((b) => b.addEventListener("pointerdown", () => { pressingSubmit = true; }));
-["pointerup", "pointercancel"].forEach((name) => window.addEventListener(name, () => { pressingSubmit = false; }));
-for (const id in checks) {
-  $(id).addEventListener("blur", () => { if ($(id).value && !pressingSubmit) check(id); });
-  $(id).addEventListener("input", () => { if ($(id).hasAttribute("aria-invalid")) check(id); });
-}
-function checkAll(ids) {
-  const bad = ids.filter((id) => !check(id));
-  if (bad.length) $(bad[0]).focus();
-  return !bad.length;
-}
-
-$("password").addEventListener("input", () => {
-  const v = $("password").value;
-  const kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9]/].filter((r) => r.test(v)).length;
-  $("password-help").textContent = v.length < 8 ? "Use at least 8 characters."
-    : v.length >= 12 && kinds >= 3 ? "Strong password." : kinds >= 2 ? "Good password." : "Weak password. Add numbers or capital letters.";
-  if ($("confirm").value) check("confirm");
 });
-document.querySelectorAll(".password-toggle").forEach((button) => button.addEventListener("click", () => {
-  const input = button.previousElementSibling;
-  const show = input.type === "password";
-  input.type = show ? "text" : "password";
-  button.textContent = show ? "Hide" : "Show";
-  button.setAttribute("aria-label", show ? "Hide password" : "Show password");
-}));
+setupPasswords(() => { if ($("confirm").value) check("confirm"); });
 
 /* ---------- Actions ---------- */
 let working = false;

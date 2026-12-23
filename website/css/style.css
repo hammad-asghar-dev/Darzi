@@ -403,7 +403,54 @@ textarea.input { resize: vertical; }
 .plan .muted { margin-top: 6px; }
 .tag { margin-left: 10px; font: 600 14px var(--body); color: var(--maroon); vertical-align: middle; }
 
-/* ---------- 19. Smaller screens ---------- */
+/* ---------- 19. Shop pages ---------- */
+.shop-frame { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px; align-items: start; }
+.side-menu ul { margin: 0; padding: 0; list-style: none; }
+.side-menu li a, .side-menu .link-btn { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-left: 3px solid transparent; color: var(--charcoal); text-decoration: none; }
+.side-menu li a:hover, .side-menu .link-btn:hover { color: var(--maroon); text-decoration: underline; text-underline-offset: 4px; }
+.side-menu a[aria-current] { border-left-color: var(--maroon); color: var(--maroon); font-weight: 600; }
+.numbers { display: grid; grid-template-columns: 1fr 1fr 1fr 1.6fr; margin: 24px 0 8px; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); }
+.numbers li + li { border-left: 1px solid var(--line); }
+.numbers a, .numbers div { display: block; height: 100%; padding: 16px 20px; color: inherit; text-decoration: none; }
+.numbers a:hover span { text-decoration: underline; color: var(--maroon); }
+.numbers strong { display: block; font: 600 28px/1.3 var(--heading); font-variant-numeric: lining-nums; }
+.numbers span { font-size: 14px; color: var(--muted); }
+.usage { max-width: 460px; }
+.usage .progress { margin: 6px 0 12px; }
+.progress.high::-webkit-progress-value { background: var(--warning); }
+.progress.high::-moz-progress-bar { background: var(--warning); }
+.warn { margin: -4px 0 12px; color: var(--warning); font-weight: 600; }
+.shop-orders td { vertical-align: middle; }
+.status-select { min-height: 44px; min-width: 130px; padding: 6px 10px; }
+.shop-form { max-width: 560px; }
+.preview { width: 160px; height: 200px; margin: -8px 0 20px; object-fit: cover; object-position: top; border-radius: var(--radius); }
+.design-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.design-row img { width: 64px; height: 80px; object-fit: cover; object-position: top; border-radius: var(--radius); background: var(--cream); }
+.design-row h2 { font-size: 18px; }
+.design-row h2 a { color: inherit; }
+.plan-list { margin: 16px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.plan-list li { display: grid; grid-template-columns: 1fr 160px 130px; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.plan-list .now { font-weight: 600; text-align: center; }
+.options.stack { grid-template-columns: 1fr; }
+
+.panel { width: min(520px, 100vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0 24px 24px; border: 0; color: var(--charcoal); }
+.panel::backdrop { background: rgba(43, 43, 43, 0.55); }
+.panel-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; background: var(--white); }
+.panel-head h2:focus { outline: none; }
+.panel h3 { margin: 24px 0 4px; }
+.panel-status { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; margin-bottom: 12px; }
+.panel-foot { margin-top: 24px; }
+.panel .sizes th, .panel .sizes td { padding: 8px 16px 8px 0; }
+.icon-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* Printing an open order or invoice prints only that panel */
+@media print {
+  body:has(.panel) > :not(.panel) { display: none; }
+  .panel { position: static; width: 100%; height: auto; overflow: visible; }
+  .panel .icon-btn, .panel-foot, .panel-status { display: none; }
+}
+
+/* ---------- 20. Smaller screens ---------- */
 @media (max-width: 900px) {
   .nav-toggle { display: inline-flex; }
   .nav-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 8px;
@@ -435,6 +482,26 @@ textarea.input { resize: vertical; }
   .order-row img { grid-row: span 2; }
   .order-row .link-look { display: none; }
   .order-row > div:not(.what) { grid-column: 2 / -1; }
+  .shop-frame { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .side-menu ul { display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 1px solid var(--line); }
+  .side-menu li a, .side-menu .link-btn { padding: 8px 10px; border-left: 0; border-bottom: 3px solid transparent; }
+  .side-menu a[aria-current] { border-bottom-color: var(--maroon); }
+}
+@media (max-width: 700px) {
+  .numbers { grid-template-columns: 1fr 1fr 1fr; }
+  .numbers a, .numbers div { padding: 12px; }
+  .numbers li:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); }
+  .design-row { grid-template-columns: 64px 1fr; }
+  .design-row .button-row { grid-column: 1 / -1; }
+  .design-row .button-row .btn { flex: 1; width: auto; }
+  .plan-list li { grid-template-columns: 1fr; gap: 8px; }
+  .plan-list .now { text-align: left; }
+  /* Tables turn into a list, so nothing has to be scrolled sideways */
+  .shop-orders thead, .invoices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .shop-orders tr, .invoices tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .shop-orders td, .invoices td { display: grid; grid-template-columns: 7em 1fr; align-items: center; padding: 4px 0; border: 0; }
+  .shop-orders td::before, .invoices td[data-label]::before { content: attr(data-label); color: var(--muted); }
+  .shop-orders .link-btn, .invoices .link-btn { justify-self: start; min-height: 32px; }
 }
 @media (max-width: 700px) {
   .page { padding-top: 24px; padding-bottom: 48px; }
@@ -445,7 +512,7 @@ textarea.input { resize: vertical; }
   .shop-head .btn { grid-column: 1 / -1; }
   .options.two-up { grid-template-columns: 1fr; }
   .options { gap: 8px; }
-  .options:not(.two-up) .option { padding: 44px 10px 12px 12px; align-items: flex-start; }
+  .options:not(.two-up):not(.stack) .option { padding: 44px 10px 12px 12px; align-items: flex-start; }
   .options:not(.two-up) .option input { left: 12px; top: 14px; }
   .stepper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; font-size: 14px; }
   .stepper li, .stepper a { flex-direction: column; align-items: flex-start; gap: 4px; }

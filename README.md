@@ -10,7 +10,7 @@ Student project for Human-Computer Interaction (#61 Online Tailor Stitching Orde
 | Front page, login and sign up | Ready |
 | Customer pages: home, designs, tailors, measurements, customize, checkout, tracking, my orders | Ready |
 | Prices for tailor shops | Ready |
-| Shop registration, dashboard and billing | Not built yet |
+| Shop registration, dashboard and billing | Ready |
 | Mobile app | Not built yet |
 
 ## Open the website on your computer
@@ -26,6 +26,19 @@ Opening `index.html` directly does not work, because browsers block this kind of
 3. Open `seed.html` on the website and press **Load demo data**. It adds 6 shops and 18 designs.
 
 Use a different account to order as a customer. The shops, phone numbers and reviews are examples.
+
+## Demo accounts
+
+There is one tailor (Qureshi Tailors) and one customer (Sana Malik) with dummy emails. This repository is public, so the logins are not written here. They are in `demo-accounts.txt` on the student's computer and go to the teacher with the submission.
+
+## Try the shop side
+
+1. Log out, open **For tailor shops** and choose a plan. Register a shop with an email that has no account yet.
+2. In the dashboard, open **My designs** and add a design.
+3. In another browser (or a private window), log in as a customer and order that design.
+4. The order appears on the dashboard by itself. Change its status, and the customer's tracking page changes too.
+
+The admin account can open every shop: choose one in **Viewing shop** on the dashboard.
 
 ## Built with
 - **Website:** HTML, CSS and JavaScript (ES modules)
@@ -82,3 +95,6 @@ All photos are free to use from [Unsplash](https://unsplash.com/license).
 | [Maroon Embroidered Waistcoat](https://unsplash.com/photos/ncK696WMWCo) | Hasibullah Sahil |
 | [Lilac Waistcoat Suit](https://unsplash.com/photos/01dr7FTdJ6c) | Noor Alam |
 | [Lilac Waistcoat Suit (second photo)](https://unsplash.com/photos/Xgip1NPJ_b4) | Noor Alam |
+| [Black Cotton Kurta](https://images.unsplash.com/photo-1710624125523-3420db282dfe) | Noman Khan |
+| [Light Green Printed Kurta](https://images.unsplash.com/photo-1727835523545-70ee992b5763) | Firangi Yarn Menswear Brand |
+| [Dark Blue Sherwani](https://images.unsplash.com/photo-1534217466718-ef4950786e24) | Ahmed Syed |

@@ -88,7 +88,7 @@ export async function setupPage(session) {
   const account = header.querySelector(".nav-account");
   try { session ??= await currentSession(); } catch { session = {}; }   // offline: show the logged-out menu
   if (session.profile) {
-    account.innerHTML = `${session.profile.role === "customer" ? '<a href="orders.html">My orders</a>' : ""}<a href="${homeFor(session.profile)}">${esc(session.profile.name.split(" ")[0])}'s account</a>
+    account.innerHTML = `${session.profile.role === "customer" ? '<a href="orders.html">My orders</a>' : ""}<a href="${homeFor(session.profile)}">${session.profile.role === "customer" ? esc(session.profile.name.split(" ")[0]) + "'s account" : "My shop"}</a>
       <button class="link-btn" type="button">Log out</button>`;
     account.querySelector("button").addEventListener("click", async () => {
       await logOut();
@@ -123,6 +123,23 @@ export function showSavedToast() {
   if (message) { sessionStorage.removeItem("toast"); toast(message); }
 }
 
+// A panel with any content, for example one order or one invoice. "Print" prints only this panel.
+export function openPanel(title, html, onClose) {
+  const box = document.createElement("dialog");
+  box.className = "panel";
+  box.setAttribute("aria-labelledby", "panel-title");
+  box.innerHTML = `<div class="panel-head"><h2 id="panel-title" tabindex="-1">${esc(title)}</h2><button type="button" class="icon-btn" aria-label="Close">${icon("x", 24)}</button></div>
+    <div class="panel-body">${html}</div>
+    <div class="button-row panel-foot"><button type="button" class="btn btn-outline" data-print>Print</button></div>`;
+  document.body.append(box);
+  box.showModal();
+  box.querySelector("h2").focus();
+  box.querySelector(".icon-btn").addEventListener("click", () => box.close());
+  box.querySelector("[data-print]").addEventListener("click", () => window.print());
+  box.addEventListener("click", (e) => { if (e.target === box) box.close(); });      // a click outside closes it
+  box.addEventListener("close", () => { box.remove(); onClose?.(); });
+  return box;
+}
 // HCI: error prevention - ask before important actions.
 // Gives "yes", "no", or null when closed with Esc.
 export function askUser({ title, text, yes, no = "Cancel" }) {
@@ -198,15 +215,16 @@ export function shopRow(s) {
 
 /* ---------- Pages that need a login ---------- */
 // Checks the account, draws the menu and then runs the page. Any loading problem shows "Try again".
-export async function openPage(role, run) {
+export async function openPage(roles, run) {
+  roles = [roles].flat();
   const content = document.getElementById("content");
   let session;
   try {
-    session = await requireRole(role);
+    session = await requireRole(...roles);
     setupPage(session);
     showSavedToast();
     if (session.allowed) return await run(session, content);
-    const who = { customer: "customers", shop_owner: "tailor shops", super_admin: "the Darzi admin" }[role];
+    const who = { customer: "customers", shop_owner: "tailor shops", super_admin: "the Darzi admin" }[roles[0]];
     content.innerHTML = stateBox(`This page is for ${who}.`, { href: homeFor(session.profile), text: "Go to your page" });
   } catch (error) {
     console.warn(error);

@@ -19,6 +19,9 @@ web-build/
 *service-account*.json
 *firebase-adminsdk*.json
 
+# Demo logins: this repository is public
+demo-accounts.txt
+
 # Local tool and system files
 .claude/settings.local.json
 .vercel/

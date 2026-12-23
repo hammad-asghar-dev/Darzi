@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Register your shop | Darzi</title>
+  <meta name="description" content="Open your tailor shop on Darzi in three steps.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/file-check.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="navbar" class="navbar"><div class="container"></div></header>
+  <main id="main" class="container page narrow">
+    <h1>Register your shop</h1>
+    <div id="content" class="gap">
+      <!-- HCI: chunking - a long form is split into three short steps -->
+      <ol class="stepper" id="stepper"><li><span class="dot">1</span>Your account</li><li><span class="dot">2</span>Your shop</li><li><span class="dot">3</span>Your plan</li></ol>
+      <div id="form-message" role="alert"></div>
+      <form id="step-1" novalidate hidden>
+        <h2 class="sub" tabindex="-1">Your account</h2>
+        <div class="field"><label for="name">Your name</label>
+            <input class="input" id="name" autocomplete="name" maxlength="60" aria-describedby="name-error"><p class="field-error" id="name-error"></p></div>
+        <div id="login-fields">
+        <div class="field"><label for="email">Email</label>
+            <input class="input" id="email" type="email" autocomplete="email" aria-describedby="email-error"><p class="field-error" id="email-error"></p></div>
+        <div class="field"><label for="password">Password</label>
+            <div class="password-wrap"><input class="input" id="password" type="password" autocomplete="new-password" aria-describedby="password-help password-error"><button class="password-toggle" type="button" aria-label="Show password">Show</button></div>
+            <p class="help" id="password-help" aria-live="polite">Use at least 8 characters.</p><p class="field-error" id="password-error"></p></div>
+        <div class="field"><label for="confirm">Password again</label>
+            <div class="password-wrap"><input class="input" id="confirm" type="password" autocomplete="new-password" aria-describedby="confirm-error"><button class="password-toggle" type="button" aria-label="Show password">Show</button></div>
+            <p class="field-error" id="confirm-error"></p></div>
+        </div>
+        <button class="btn" type="submit">Next</button>
+        <p class="auth-foot">Do you already have a shop here? <a href="login.html">Log in</a></p>
+      </form>
+      <form id="step-2" novalidate hidden>
+        <h2 class="sub" tabindex="-1">Your shop</h2>
+        <div class="field"><label for="shop-name">Shop name</label>
+            <input class="input" id="shop-name" autocomplete="organization" maxlength="50" aria-describedby="shop-name-error"><p class="field-error" id="shop-name-error"></p></div>
+        <div class="field"><label for="city">City</label><select class="input" id="city" aria-describedby="city-error"><option value="">Choose a city</option></select><p class="field-error" id="city-error"></p></div>
+        <div class="field"><label for="address">Shop address</label>
+            <input class="input" id="address" autocomplete="street-address" maxlength="150" aria-describedby="address-help address-error"><p class="help" id="address-help">Shop number, market and area</p><p class="field-error" id="address-error"></p></div>
+        <div class="field"><label for="phone">Mobile number</label>
+            <input class="input" id="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="12" aria-describedby="phone-help phone-error"><p class="help" id="phone-help">Customers will see this number. Example: 0300-1234567</p><p class="field-error" id="phone-error"></p></div>
+        <fieldset class="field" aria-describedby="specialties-error"><legend>What do you stitch?</legend><div class="chips" id="specialties"></div><p class="field-error" id="specialties-error"></p></fieldset>
+        <div class="field"><label for="price">Your lowest stitching price in rupees</label>
+            <input class="input" id="price" type="number" inputmode="numeric" min="100" max="500000" step="50" aria-describedby="price-error"><p class="field-error" id="price-error"></p></div>
+        <div class="button-row"><button class="btn btn-outline" type="button" data-back>Back</button><button class="btn" type="submit">Next</button></div>
+      </form>
+      <form id="step-3" novalidate hidden>
+        <h2 class="sub" tabindex="-1">Your plan</h2>
+        <fieldset class="group"><legend class="visually-hidden">Plan</legend><div class="options stack" id="plans"></div></fieldset>
+        <h3>Check your details</h3>
+        <div id="summary" class="gap"></div>
+        <p class="muted">This is a student project. No real payment is taken.</p>
+        <div class="button-row gap"><button class="btn btn-outline" type="button" data-back>Back</button><button class="btn" type="submit" id="open-shop">Open my shop</button></div>
+      </form>
+    </div>
+  </main>
+  <footer id="footer" class="site-footer"></footer>
+  <script type="module" src="js/pages/shop-register.js"></script>
+</body>
+</html>
