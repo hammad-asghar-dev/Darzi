@@ -6,7 +6,7 @@ Student project for Human-Computer Interaction (#61 Online Tailor Stitching Orde
 
 ## Live links
 - **Website:** https://darzi-website.vercel.app
-- **Android app:** coming soon
+- **Android app:** [download Darzi](https://expo.dev/artifacts/eas/gfgGITy1ar_xEXD3LXRhtkMbV6kRnrdgUa5wr2rVEA0.apk) (106 MB). This free link works until 6 January 2027. For a new link, run `eas build -p android -e preview` in the `app` folder.
 
 ## What is ready
 | Part | Status |

@@ -43,4 +43,5 @@ Fill in the tool details once, then add one row per prompt, in order, from first
 | 26 | Claude Code (Claude desktop app), Claude Opus 5.6, Windows 11 | (screenshot of the Expo page "Authentication successful") | Expo project created and linked in app.json, and the first Android build started. |
 | 27 | Claude Code (Claude desktop app), Claude Opus 5.6, Windows 11 | what is the status bro | Checked the Android build and reported its progress. No files changed. |
 | 28 | Claude Code (Claude desktop app), Claude Opus 5.6, Windows 11 | (pasted part of the Expo build log) waiting | Explained the build log. The Android build finished and its download link was checked. |
-| 29 | Claude Code (Claude desktop app), Claude Opus 5.6, Windows 11 | Yes, publish it | Android app file published on the GitHub page and its link added to the README. |
+| 29 | Claude Code (Claude desktop app), Claude Opus 5.6, Windows 11 | Yes, publish it | Website link and Expo project settings uploaded to GitHub. The app file itself was not published there. |
+| 30 | Claude Code (Claude desktop app), Claude Opus 5.6, Windows 11 | the two week time is perfect we can work arround that so whats next | Android download link (works until 6 January 2027) added to the README, and the remaining steps listed. |
