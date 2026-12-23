@@ -11,7 +11,8 @@ Student project for Human-Computer Interaction (#61 Online Tailor Stitching Orde
 | Customer pages: home, designs, tailors, measurements, customize, checkout, tracking, my orders | Ready |
 | Prices for tailor shops | Ready |
 | Shop registration, dashboard and billing | Ready |
-| Mobile app | Not built yet |
+| Mobile app for customers (14 screens) | Ready |
+| Mobile app for tailors (shop registration, orders, designs, shop details, billing) | Ready |
 
 ## Open the website on your computer
 1. Install [Node.js](https://nodejs.org).
@@ -19,6 +20,22 @@ Student project for Human-Computer Interaction (#61 Online Tailor Stitching Orde
 3. The site opens at `http://127.0.0.1:5500`. Keep the black window open while you use it.
 
 Opening `index.html` directly does not work, because browsers block this kind of code outside a web server.
+
+## Open the app on your phone
+You need Node.js on the computer and the newest **Expo Go** on the phone (Play Store or App Store). Both must be on the same Wi-Fi.
+
+1. In the `app` folder run `npm install` (only the first time).
+2. Run `npx expo start`. A QR code appears.
+3. **Android:** open Expo Go and choose **Scan QR code**. **iPhone:** first log in with the same Expo account in Expo Go and on the computer (`npx expo login`), then scan the code with the Camera app.
+
+If the phone cannot connect, use `npx expo start --tunnel`. Customers and tailors use the same app: the login decides which side opens. The admin uses the website.
+
+## Try the app and website together
+The tailor can use the website or the app. Both show the same shop.
+
+1. On the computer, log in to the website as the tailor and leave the dashboard open.
+2. On the phone, log in as the customer, choose a Qureshi Tailors design and place an order.
+3. The order appears on the dashboard by itself. Change its status, and the app shows it at once.
 
 ## Add the example shops (once)
 1. Sign up on the website with your own email.
@@ -42,6 +59,7 @@ The admin account can open every shop: choose one in **Viewing shop** on the das
 
 ## Built with
 - **Website:** HTML, CSS and JavaScript (ES modules)
+- **App:** Expo (React Native) with Expo Router, in JavaScript
 - **Login and database:** Firebase Authentication and Cloud Firestore (free Spark plan)
 - **Fonts and icons:** Playfair Display, Inter, [Lucide](https://lucide.dev)
 
@@ -55,6 +73,9 @@ The admin account can open every shop: choose one in **Viewing shop** on the das
 | `website/js/config.js` | Plans, prices, cities and measurement ranges |
 | `website/js/demo-data.js` | Example shops and designs |
 | `website/js/pages/` | One file for each page |
+| `app/src/app/` | The app screens, one file for each. Tailor screens are in `shop/` |
+| `app/src/components/` | Buttons, cards and other shared parts of the app |
+| `app/src/lib/` | Login, database, orders and settings of the app |
 | `firestore.rules` | Who may read and change what |
 | `spec/` | Project plan |
 | `report/` | Report template and prompt log |
@@ -98,3 +119,6 @@ All photos are free to use from [Unsplash](https://unsplash.com/license).
 | [Black Cotton Kurta](https://images.unsplash.com/photo-1710624125523-3420db282dfe) | Noman Khan |
 | [Light Green Printed Kurta](https://images.unsplash.com/photo-1727835523545-70ee992b5763) | Firangi Yarn Menswear Brand |
 | [Dark Blue Sherwani](https://images.unsplash.com/photo-1534217466718-ef4950786e24) | Ahmed Syed |
+| [Measuring tape (app)](https://unsplash.com/photos/_E06YtwC1Jc) | Руслана Найда |
+| [Yellow suit (app)](https://unsplash.com/photos/TP9IdIX6QR8) | Muneeb Malhotra |
+| [White shalwar kameez (app)](https://unsplash.com/photos/a5HzCMZ9wL4) | Muhammad Numan |

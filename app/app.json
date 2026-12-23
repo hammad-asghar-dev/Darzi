@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Darzi",
+    "slug": "darzi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "darzi",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.hciproject.darzi",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.hciproject.darzi",
+      "adaptiveIcon": {
+        "backgroundColor": "#6B1E2E",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-image",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#6B1E2E",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ]
+    ],
+    "experiments": {
+      "reactCompiler": true
+    }
+  }
+}

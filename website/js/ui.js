@@ -261,9 +261,10 @@ export function orderStepper(current) {
 }
 
 export const factList = (rows) => `<dl class="facts">${rows.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>`;
-export function optionRows(options) {
+// "forShop" is for the tailor, who reads about the customer
+export function optionRows(options, forShop) {
   return [
-    ["Fabric", options.fabricSource === "tailor" ? "Tailor provides" + (options.fabric ? ` (${options.fabric})` : "") : "I will provide"],
+    ["Fabric", options.fabricSource === "tailor" ? "Tailor provides" + (options.fabric ? ` (${options.fabric})` : "") : forShop ? "Customer brings it" : "I will provide"],
     ...OPTION_GROUPS.map((g) => [g.label, options[g.key]]),
     ["Stitching", options.stitching === "premium" ? "Premium" : "Standard"],
     ...(options.notes ? [["Notes", options.notes]] : [])

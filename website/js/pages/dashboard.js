@@ -59,7 +59,7 @@ openPage(["shop_owner", "super_admin"], async (session, content) => {
       <div class="panel-status"><strong>Status</strong>${statusControl(o, "panel")}</div>
       ${factList([["Customer", o.customerName], ["Phone", o.delivery.phone], ["Ordered", dateText(o.createdAt, true)], ["Needed by", dateText(o.delivery.readyBy)],
         [o.delivery.method === "delivery" ? "Deliver to" : "Pick up", o.delivery.method === "delivery" ? `${o.delivery.address}, ${o.delivery.city}` : "Customer comes to the shop"]])}
-      <h3>${esc(o.design.title)}</h3>${factList(optionRows(o.options))}
+      <h3>${esc(o.design.title)}</h3>${factList(optionRows(o.options, true))}
       <h3>Measurements: ${esc(o.measurements.label)}${o.measurements.sizeType === "kids" ? " (child)" : ""}</h3>${sizeTable(o.measurements)}
       <h3>Price</h3>${priceBox(o.price, o.options)}<p class="muted">Cash on delivery</p>`;
   function openOrder(id) {

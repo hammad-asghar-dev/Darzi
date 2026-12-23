@@ -1,6 +1,6 @@
 # 04 — Mobile App Spec (14 screens)
 
-Expo + Expo Router in **JavaScript** (routes in `src/app/`; if the Expo template creates `.tsx` files, replace them with `.js`), same Firebase project and same design system as the website. The app is customer-focused (tailor shops use the website dashboard). Must run in **Expo Go** on Android/iOS and also with `npx expo start --web` (useful for screenshots).
+Expo + Expo Router in **JavaScript** (routes in `src/app/`; if the Expo template creates `.tsx` files, replace them with `.js`), same Firebase project and same design system as the website. The app has a customer side (screens 1-14) and a tailor side (see the end of this file). The login decides which one opens. Must run in **Expo Go** on Android/iOS and also with `npx expo start --web` (useful for screenshots).
 
 ## Navigation
 ```
@@ -50,3 +50,11 @@ The order draft (design, shop, measurements, options) lives in a small React con
 - Loading, empty and error states on every data screen.
 - Fonts via `@expo-google-fonts/playfair-display` and `@expo-google-fonts/inter`.
 - Theme tokens in `src/theme.js` copied exactly from the design system.
+
+## Tailor side (added on the student's request)
+Same data, rules, prices and wording as the shop pages of the website. A shop account cannot open customer screens, and a customer cannot open shop screens. The admin uses the website.
+- `shop-register.js`: open a shop in three steps (account, shop, plan), reached from the login screen.
+- `shop/(tabs)/home.js`: numbers, newest orders, plan use.
+- `shop/(tabs)/orders.js` and `shop/order/[id].js`: live orders in groups, everything needed to stitch, call the customer, change the status.
+- `shop/(tabs)/designs.js` and `shop/design.js`: add, change and delete designs.
+- `shop/(tabs)/profile.js`, `shop/details.js`, `shop/billing.js`: shop details, plans and demo invoices, help, text size, log out.
