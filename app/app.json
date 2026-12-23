@@ -40,6 +40,12 @@
     ],
     "experiments": {
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "000ec4f7-292c-46ee-b3b9-927a2fd23c68"
+      }
+    },
+    "owner": "hammadxd"
   }
 }

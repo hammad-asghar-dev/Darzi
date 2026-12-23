@@ -4,6 +4,10 @@ Darzi lets people order stitched clothes from tailor shops in Pakistan. Customer
 
 Student project for Human-Computer Interaction (#61 Online Tailor Stitching Order and Measurement App, SaaS).
 
+## Live links
+- **Website:** https://darzi-website.vercel.app
+- **Android app:** coming soon
+
 ## What is ready
 | Part | Status |
 |---|---|
