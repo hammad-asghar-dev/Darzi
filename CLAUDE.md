@@ -47,6 +47,7 @@ darzi/
 ```
 
 ## Working rules
+- **Main goal:** a real, working app that does not look AI-made. Few colours, real photos, simple words. See the first section of `spec/02_DESIGN_SYSTEM.md`.
 - Build in the order given in `spec/07_BUILD_PLAN.md`. Finish and test one part before starting the next.
 - Follow `spec/02_DESIGN_SYSTEM.md` exactly — same colours, fonts, spacing and components on website and app.
 - Never hard-code real API keys in commits beyond the Firebase web config (which is public by design). Put the config in one file per project only (`website/js/firebase-config.js` and `app/src/lib/firebase-config.js`).

@@ -49,7 +49,7 @@ Phase 7: take screenshots of all 16 website pages and all 14 app screens plus th
 ---
 
 ## Useful fix-up prompts (use as needed, and log them too)
-- `The <page/screen> doesn't look premium enough. Make it feel like a luxury boutique brand while keeping the design system.`
+- `The <page/screen> looks AI-made. Make it look like a real tailoring business, following the design system.`
 - `<page> shows this error: <paste error>. Fix it and explain the cause in one line.`
 - `The measurement form is hard to use on mobile. Improve spacing, keyboard and button size.`
 - `Check colour contrast on every page and fix anything below WCAG AA.`

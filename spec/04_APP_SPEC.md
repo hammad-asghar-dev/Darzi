@@ -28,7 +28,7 @@ The order draft (design, shop, measurements, options) lives in a small React con
 ## Screens
 
 1. **Splash** — maroon background, gold needle mark + "Darzi" wordmark in cream, fade-in. Decides: first launch → Onboarding; logged out → Login; logged in → Home. (Use `expo-splash-screen` config + this screen.)
-2. **Onboarding** — 3 swipeable slides with fashion photos: "Choose from hundreds of designs", "Measure once, use forever", "Track every stitch". Dots indicator, Skip (top right), Next / Get Started. Store "seen" flag with AsyncStorage.
+2. **Onboarding** — 3 swipeable slides with fashion photos: "Choose a design you like", "Save your measurements", "See when your order is ready". Dots indicator, Skip (top right), Next / Get Started. Store "seen" flag with AsyncStorage.
 3. **Login / Sign Up** — segmented control Log in | Sign up; same validation and friendly errors as web; show/hide password; keyboard-aware scroll; "Forgot password?".
 4. **Home** — header greeting + avatar; search bar (opens Designs with focus); category chips (horizontal scroll); active order card with mini progress bar → Track; Popular designs (horizontal carousel); Top tailors list; pull-to-refresh.
 5. **Designs** — search, filter button opens bottom sheet (category, price, delivery time, sort), active filter chips, 2-column grid of design cards, results count, empty state, skeletons while loading.
@@ -38,7 +38,7 @@ The order draft (design, shop, measurements, options) lives in a small React con
 9. **Saved Measurement Profiles** — list of profiles (Me, Abbu, Bhai…) with last updated date; tap to view/edit; swipe or button to delete (confirm); "+ Add profile" starts guided entry. Reachable from Profile tab and from Measurements.
 10. **Customize Order** — option cards (fabric source, collar, cuffs, pockets, stitching type; same options and prices as the website), notes with counter, sticky bottom price summary updating live, "Continue to Checkout".
 11. **Checkout** — delivery method segmented (Pickup / Delivery +Rs 200), address + phone if delivery, ready-by date picker (min = today + deliveryDays), payment = Cash on Delivery, collapsible order summary, terms switch, "Place Order" (disabled until valid, loading state). Writes the order to Firestore in a transaction; if the shop's monthly limit is reached, show the message from the Firebase spec.
-12. **Order Confirmation** — success animation (simple check mark scale-in, respects reduce motion), order number `DZ-XXXXXX`, ready-by date, tailor name, buttons "Track Order" and "Back to Home". Back gesture goes to Home, not back into checkout.
+12. **Order Confirmation** — plain check mark and "Order placed" (no animation), order number `DZ-XXXXXX`, ready-by date, tailor name, buttons "Track Order" and "Back to Home". Back gesture goes to Home, not back into checkout.
 13. **Track Order** — vertical status timeline (Received → Cutting → Stitching → Ready → Delivered) with times, live via `onSnapshot` (when the shop changes status on the website, it updates here instantly). Order details sections, "Call tailor", "Cancel order" only while Received. The Orders tab lists all orders (Active / Completed / Cancelled segments) and opens this screen.
 14. **Profile & Settings** — avatar initials, name, email; rows: Saved Measurements, My Orders, Notifications toggle (UI only), Text size (Normal/Large — scales fonts app-wide), Help & FAQ (simple modal), About Darzi, Log out (confirm).
 

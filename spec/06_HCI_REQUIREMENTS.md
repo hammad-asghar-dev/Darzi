@@ -12,12 +12,12 @@ These map directly to sections 6 (Usability) and 7 (HCI concepts) of the report.
 | 5. Error prevention | Measurement range checks; disabled Place Order until valid; min ready-by date; confirm dialogs for cancel, status change, plan change |
 | 6. Recognition rather than recall | Saved measurement profiles; illustration per measurement; order summary on checkout; recent/active orders on home |
 | 7. Flexibility and efficiency | Saved profiles skip re-measuring; filters and sort; search; keyboard Enter = Next on web |
-| 8. Aesthetic and minimalist design | Boutique design with white space; one measurement per step; only essential info on cards |
+| 8. Aesthetic and minimalist design | Plain design with white space and few colours; one measurement per step; only essential info on cards |
 | 9. Help users recognise, diagnose, recover from errors | Plain-language error messages next to fields that say how to fix ("Chest is usually 28–60 inches — please check your value") |
 | 10. Help and documentation | Helper text under each measurement; FAQ on pricing; Help & FAQ in app profile |
 
 ## Other course concepts to show
-- **Norman's design principles:** affordances (buttons look clickable, cards lift on hover), signifiers (arrows, "Tap to edit"), feedback (toasts, live status), mapping (stepper order matches flow), constraints (disabled buttons, number-only inputs), conceptual model (order = design + tailor + measurements + options).
+- **Norman's design principles:** affordances (buttons look clickable, card borders darken on hover), signifiers (arrows, "Tap to edit"), feedback (toasts, live status), mapping (stepper order matches flow), constraints (disabled buttons, number-only inputs), conceptual model (order = design + tailor + measurements + options).
 - **Gestalt principles:** proximity (grouped form fields), similarity (all cards same style), common region (summary card), continuity (timeline line).
 - **Fitts's law:** large primary buttons; sticky bottom action bar in app; 48dp targets.
 - **Hick's law:** max 3–5 options per customisation group; one measurement per step.

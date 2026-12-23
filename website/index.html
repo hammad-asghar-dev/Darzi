@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darzi: get your clothes stitched online</title>
+  <meta name="description" content="Choose a design, add your measurements and follow your order until it is ready.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/file-check.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="navbar" class="navbar"><div class="container"></div></header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Get your clothes stitched online</h1>
+        <p>Choose a design, add your measurements and follow your order until it is ready.</p>
+        <div class="button-row">
+          <a class="btn" href="designs.html">Browse designs</a>
+          <a class="btn btn-outline" href="pricing.html">I have a tailor shop</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1733470381571-c3d082e68457?auto=format&amp;fit=crop&amp;crop=top&amp;q=75&amp;w=900&amp;h=1000"
+             srcset="https://images.unsplash.com/photo-1733470381571-c3d082e68457?auto=format&amp;fit=crop&amp;crop=top&amp;q=70&amp;w=600&amp;h=667 600w, https://images.unsplash.com/photo-1733470381571-c3d082e68457?auto=format&amp;fit=crop&amp;crop=top&amp;q=75&amp;w=900&amp;h=1000 900w, https://images.unsplash.com/photo-1733470381571-c3d082e68457?auto=format&amp;fit=crop&amp;crop=top&amp;q=75&amp;w=1400&amp;h=1555 1400w"
+             sizes="(max-width: 900px) 100vw, 50vw" fetchpriority="high"
+             alt="Woman wearing a red embroidered shalwar kameez with dupatta" style="object-position: 40% 12%">
+      </div>
+    </section>
+
+    <section class="section container" style="padding-top: 64px" aria-labelledby="how">
+      <div class="section-head"><h2 id="how">How it works</h2></div>
+      <!-- HCI: match with the real world - the same steps as a visit to the tailor -->
+      <ol class="steps">
+        <li><h3>Choose a design</h3><p>See the price and how many days it takes.</p></li>
+        <li><h3>Pick a tailor</h3><p>Compare shops in your city.</p></li>
+        <li><h3>Add measurements</h3><p>Pictures show you where to measure. Save them for next time.</p></li>
+        <li><h3>Follow your order</h3><p>See when it is being cut, stitched and ready.</p></li>
+      </ol>
+    </section>
+
+    <section class="section container" aria-labelledby="popular">
+      <div class="section-head"><h2 id="popular">Popular designs</h2><a href="designs.html">See all designs</a></div>
+      <div id="designs" aria-live="polite"></div>
+    </section>
+
+    <section class="section container" aria-labelledby="shops-title">
+      <div class="section-head"><h2 id="shops-title">Featured tailors</h2><a href="tailors.html">See all tailors</a></div>
+      <div id="shops" aria-live="polite"></div>
+    </section>
+
+    <section class="for-shops" aria-labelledby="for-shops">
+      <div class="container">
+        <img src="https://images.unsplash.com/photo-1667573958220-fb5f7c61d661?auto=format&amp;fit=crop&amp;crop=top&amp;q=70&amp;w=900&amp;h=900" loading="lazy" width="900" height="900"
+             alt="Tailor stitching on a sewing machine beside a stack of folded fabric">
+        <div>
+          <h2 id="for-shops">Do you run a tailor shop?</h2>
+          <ul>
+            <li>Show your designs and prices online.</li>
+            <li>Get every customer's measurements in writing.</li>
+            <li>See all your orders in one place.</li>
+          </ul>
+          <a class="btn" href="pricing.html">See plans</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/pages/index.js"></script>
+  <footer id="footer" class="site-footer"></footer>
+</body>
+</html>

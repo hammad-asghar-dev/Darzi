@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in or sign up | Darzi</title>
+  <meta name="description" content="Log in to Darzi or make a free customer account.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/file-check.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="navbar" class="navbar"><div class="container"></div></header>
+  <main id="main" class="auth">
+    <div class="auth-photo">
+      <img src="https://images.unsplash.com/photo-1640767760729-7bfb6ce43ad4?auto=format&amp;fit=crop&amp;q=70&amp;w=1000&amp;h=1200" alt="Rolls of coloured fabric on a shop shelf">
+    </div>
+    <div class="auth-form">
+      <h1 id="page-heading">Welcome back</h1>
+      <div class="tabs" role="tablist" aria-label="Log in or sign up">
+        <button class="tab" role="tab" id="tab-login" type="button" aria-controls="login-panel" aria-selected="true">Log in</button>
+        <button class="tab" role="tab" id="tab-signup" type="button" aria-controls="signup-panel" aria-selected="false" tabindex="-1">Sign up</button>
+      </div>
+      <div id="form-message" role="alert"></div>
+
+      <div id="login-panel" role="tabpanel" aria-labelledby="tab-login">
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input class="input" id="login-email" type="email" autocomplete="email" aria-describedby="login-email-error">
+          <p class="field-error" id="login-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input class="input" id="login-password" type="password" autocomplete="current-password" aria-describedby="login-password-error">
+            <button class="password-toggle" type="button" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="login-password-error"></p>
+        </div>
+        <div class="row-between"><button class="link-btn" type="button" id="forgot">Forgot password?</button></div>
+        <button class="btn btn-block" type="submit">Log in</button>
+      </form>
+      </div>
+
+      <div id="signup-panel" role="tabpanel" aria-labelledby="tab-signup" hidden>
+      <form id="signup-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input class="input" id="name" type="text" autocomplete="name" maxlength="60" aria-describedby="name-error">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" type="email" autocomplete="email" aria-describedby="email-error">
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input class="input" id="password" type="password" autocomplete="new-password" aria-describedby="password-help password-error">
+            <button class="password-toggle" type="button" aria-label="Show password">Show</button>
+          </div>
+          <p class="help" id="password-help" aria-live="polite">Use at least 8 characters.</p>
+          <p class="field-error" id="password-error"></p>
+        </div>
+        <div class="field">
+          <label for="confirm">Password again</label>
+          <div class="password-wrap">
+            <input class="input" id="confirm" type="password" autocomplete="new-password" aria-describedby="confirm-error">
+            <button class="password-toggle" type="button" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="confirm-error"></p>
+        </div>
+        <button class="btn btn-block" type="submit">Make my account</button>
+      </form>
+      </div>
+      <p class="auth-foot muted">Have a tailor shop? <a href="pricing.html">Register your shop here</a></p>
+    </div>
+  </main>
+  <script type="module" src="js/pages/login.js"></script>
+  <footer id="footer" class="site-footer"></footer>
+</body>
+</html>

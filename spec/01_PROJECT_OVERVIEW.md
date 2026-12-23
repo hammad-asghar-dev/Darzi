@@ -2,7 +2,7 @@
 
 **Course project title (from faculty list):** #61 Online Tailor Stitching Order and Measurement App — SaaS: Yes
 **Product name:** Darzi
-**Tagline:** "Perfectly stitched, perfectly yours."
+**Tagline:** "Get your clothes stitched online"
 
 ## Problem
 Getting clothes stitched in Pakistan usually means visiting the tailor several times: to choose a design, to get measured, to check progress, and to collect. Measurements are written on paper slips that get lost, customers don't know when their order will be ready, and small tailor shops have no simple digital system to manage orders.

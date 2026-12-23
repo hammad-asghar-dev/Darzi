@@ -26,13 +26,13 @@ Extra (not counted): `404.html`, `seed.html` (admin-only demo data loader, see F
 ## Page details
 
 ### 1. Landing Page
-Full-width hero: large fashion photo, H1 "Perfectly stitched, perfectly yours.", subtext, two buttons: "Browse Designs" (primary) and "I'm a Tailor Shop" (outline → pricing). Sections: How it works (4 steps with icons: Choose design → Pick tailor → Add measurements → Track & receive); Featured designs (6 cards from Firestore); Featured tailors (Pro shops); "For tailor shops" band (maroon background, gold heading, CTA to pricing); testimonials clearly labelled as sample/demo; footer.
+Full-width hero: large fashion photo, H1 "Get your clothes stitched online", subtext "Choose a design, add your measurements and follow your order until it is ready.", two buttons: "Browse Designs" (primary) and "I'm a Tailor Shop" (outline → pricing). Sections: How it works (4 numbered steps, no icons: Choose design → Pick tailor → Add measurements → Track & receive); Featured designs (6 cards from Firestore); Featured tailors (Pro shops); "For tailor shops" section (photo of a real tailor at work beside plain text, link to pricing); footer. No testimonials.
 
 ### 2. Login / Sign Up
 Two tabs: Log in | Sign up. Sign up fields: full name, email, password (show/hide toggle, strength hint, min 8 chars), confirm password. Role is "customer" here (shops register on page 4). Friendly Firebase error messages (e.g. "This email is already registered — try logging in"). "Forgot password?" uses Firebase password reset email. After login: customer → `home.html` (or `next`), shop owner → `dashboard.html`.
 
 ### 3. Pricing Plans
-Three plan cards (Free / Basic / Pro, data from overview spec). Pro card highlighted (gold-soft background, "Most popular" badge). Feature comparison table below with check/cross icons + text (not colour only). FAQ accordion (5 questions). CTA "Start free" → shop-register with `?plan=`.
+Three plan cards (Free / Basic / Pro, data from overview spec). Pro card marked with a maroon border and a "Recommended" label. Feature comparison table below with check/cross icons + text (not colour only). FAQ accordion (5 questions). CTA "Start free" → shop-register with `?plan=`.
 
 ### 4. Shop Registration
 3-step stepper: (1) Owner account: name, email, password. (2) Shop details: shop name, city (dropdown: Islamabad, Rawalpindi, Lahore, Karachi, Peshawar, Faisalabad, Multan), address, phone (Pakistani format 03XX-XXXXXXX with validation), specialties (chips: Men's, Women's, Bridal, Kids, Waistcoat), starting price. (3) Choose plan (preselected from URL) + review summary. Creates Auth user, `users` doc (role `shop_owner`), `shops` doc, and a first invoice. Redirect to dashboard with welcome toast.

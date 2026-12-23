@@ -1,0 +1,265 @@
+/* Darzi website styles. One file for every page.
+   Rules: spec/02_DESIGN_SYSTEM.md (white page, dark text, one brand colour). */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  --maroon: #6B1E2E;
+  --maroon-dark: #4A1220;
+  --gold: #C9A227;
+  --cream: #FAF6F0;
+  --white: #FFFFFF;
+  --charcoal: #2B2B2B;
+  --muted: #6E6A64;
+  --line: #E8E1D6;
+  --field-line: #8C857B;      /* input borders need 3:1 contrast */
+  --success: #2E7D4F;
+  --warning: #8F5A10;
+  --error: #B3261E;
+  --radius: 8px;
+  --heading: "Playfair Display", Georgia, serif;
+  --body: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  color: var(--charcoal);
+  font: 400 16px/1.6 var(--body);
+}
+main { flex: 1; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { margin: 0; font-family: var(--heading); font-weight: 600; line-height: 1.2; text-wrap: balance; font-variant-numeric: lining-nums; }
+h1 { font-size: clamp(32px, 4.4vw, 46px); }
+h2 { font-size: clamp(24px, 3vw, 30px); }
+h3 { font-size: 20px; }
+p { margin: 0; }
+a { color: var(--maroon); }
+a:hover { color: var(--maroon-dark); }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* HCI: accessibility - keyboard users always see where they are */
+:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.site-footer :focus-visible { outline-color: var(--gold); }
+
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding-top: 64px; padding-bottom: 64px; }
+.section + .section { padding-top: 0; }
+.muted { color: var(--muted); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 24px; }
+.section-head a { flex-shrink: 0; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 100;
+  padding: 10px 16px; background: var(--maroon); color: var(--white); border-radius: var(--radius);
+}
+.skip-link:focus { top: 12px; color: var(--white); }
+
+/* ---------- 3. Buttons ---------- */
+/* HCI: Fitts's law - buttons are at least 48px high */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; padding: 10px 22px;
+  border: 1px solid var(--maroon); border-radius: var(--radius);
+  background: var(--maroon); color: var(--white);
+  font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--maroon-dark); border-color: var(--maroon-dark); color: var(--white); }
+.btn-outline { background: transparent; color: var(--maroon); }
+.btn-outline:hover { background: var(--cream); color: var(--maroon-dark); }
+.btn-block { width: 100%; }
+.btn:disabled { background: #E4DFD8; border-color: #E4DFD8; color: #625D57; cursor: not-allowed; }
+.link-btn {
+  padding: 4px 0; border: 0; background: none; color: var(--maroon);
+  text-decoration: underline; cursor: pointer;
+}
+.spinner {
+  width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 4. Navbar and footer ---------- */
+.navbar { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid transparent; }
+.navbar.scrolled { border-bottom-color: var(--line); }
+.navbar .container { display: flex; align-items: center; gap: 32px; min-height: 72px; }
+.logo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--maroon); font: 700 26px var(--heading); text-decoration: none; }
+.logo img { width: 32px; height: 32px; }
+.nav-panel { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 24px; }
+.nav-links { display: flex; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.nav-links a, .nav-account a:not(.btn) {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--charcoal); text-decoration: none;
+}
+.nav-links a:hover, .nav-account a:not(.btn):hover { color: var(--maroon); text-decoration: underline; text-underline-offset: 6px; }
+.nav-links a[aria-current="page"] { color: var(--maroon); font-weight: 600; }
+.nav-account { display: flex; align-items: center; gap: 20px; min-height: 48px; }
+.nav-toggle {
+  display: none; margin-left: auto; width: 48px; height: 48px; padding: 0;
+  align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); cursor: pointer;
+}
+
+.site-footer { background: var(--maroon-dark); color: var(--cream); }
+.site-footer .container {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 16px 40px; padding-top: 32px; padding-bottom: 32px;
+}
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; list-style: none; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); }
+
+/* ---------- 5. Forms ---------- */
+.field { margin-bottom: 20px; }
+.field label { display: block; margin-bottom: 6px; font-weight: 600; }
+.input {
+  width: 100%; min-height: 48px; padding: 10px 14px;
+  border: 1px solid var(--field-line); border-radius: var(--radius); background: var(--white);
+}
+.input:focus { outline: 2px solid var(--maroon); outline-offset: 1px; }
+.input[aria-invalid="true"] { border-color: var(--error); }
+.help { margin-top: 6px; font-size: 14px; color: var(--muted); }
+/* HCI: help users recover from errors - message sits next to the field, icon + text */
+.field-error { display: flex; gap: 6px; margin-top: 6px; font-size: 14px; color: var(--error); }
+.field-error:empty { display: none; }
+.field-error::before, .form-message.error::before { content: "!"; flex: none; width: 18px; height: 18px; margin-top: 2px;
+  border: 1.5px solid currentColor; border-radius: 50%; font: 700 12px/15px var(--body); text-align: center; }
+.password-wrap { position: relative; }
+.password-wrap .input { padding-right: 76px; }
+.password-toggle {
+  position: absolute; right: 4px; top: 4px; min-width: 60px; height: 40px;
+  border: 0; border-radius: 6px; background: transparent; color: var(--maroon); font-weight: 600; cursor: pointer;
+}
+.form-message { display: flex; gap: 8px; margin-bottom: 20px; padding: 12px 14px; border: 1px solid; border-radius: var(--radius); }
+.form-message.error { color: var(--error); }
+.form-message.success { color: var(--success); }
+
+/* ---------- 6. Tabs ---------- */
+.tabs { display: flex; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+.tab {
+  flex: 1; min-height: 48px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  background: none; color: var(--muted); font-weight: 600; cursor: pointer;
+}
+.tab[aria-selected="true"] { color: var(--maroon); border-bottom-color: var(--maroon); }
+
+/* ---------- 7. Cards ---------- */
+.design-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+.design-card { position: relative; }
+.design-card .photo { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius); background: var(--cream); }
+.design-card img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.design-card h3 { margin-top: 12px; font-size: 18px; }
+.design-card h3 a { color: inherit; text-decoration: none; }
+.design-card h3 a::after { content: ""; position: absolute; inset: 0; }   /* whole card is clickable */
+.design-card:hover h3 a { text-decoration: underline; text-underline-offset: 4px; }
+.design-card .price { font-weight: 600; }
+.design-card .meta { font-size: 14px; color: var(--muted); }
+
+.shop-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.shop-row {
+  position: relative; display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.shop-row a { color: inherit; text-decoration: none; }
+.shop-row a::after { content: ""; position: absolute; inset: 0; }
+.shop-row:hover a { text-decoration: underline; text-underline-offset: 4px; }
+.shop-logo {
+  display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden;
+  border-radius: 50%; background: var(--cream); color: var(--maroon); font: 600 22px var(--heading);
+}
+.shop-logo img { width: 100%; height: 100%; object-fit: cover; }
+.shop-row .side { text-align: right; font-size: 14px; }
+.rating { display: inline-flex; align-items: center; gap: 5px; }
+.rating svg { fill: var(--gold); }
+.badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 4px; background: var(--gold); color: #2B2B2B; font: 600 14px/1.5 var(--body); vertical-align: middle; }
+
+/* ---------- 8. Loading, empty and error states ---------- */
+.skeleton { border-radius: var(--radius); background: #EFEAE2; animation: pulse 1.4s ease-in-out infinite; }
+.skeleton.photo { aspect-ratio: 4 / 5; }
+.skeleton.line { height: 16px; margin-top: 12px; }
+.skeleton.line.short { width: 55%; }
+.skeleton.row { height: 72px; margin-bottom: 12px; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+.state { padding: 32px 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+.state p + * { margin-top: 16px; }
+
+/* ---------- 9. Toast and dialog ---------- */
+.toast-area { position: fixed; left: 16px; right: 16px; bottom: 24px; z-index: 60; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.toast { display: flex; gap: 10px; align-items: center; max-width: 440px; padding: 12px 18px; border-radius: var(--radius); background: var(--charcoal); color: var(--white); animation: fade 0.18s ease-out; }
+.toast svg { flex: none; }
+.dialog { width: min(440px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: var(--radius); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25); color: var(--charcoal); }
+.dialog::backdrop { background: rgba(43, 43, 43, 0.55); }
+.dialog p { margin: 12px 0 24px; }
+.dialog .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- 10. Landing page ---------- */
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 560px; }
+.hero-text { display: flex; flex-direction: column; justify-content: center; padding: 48px 56px 48px max(24px, calc((100vw - 1200px) / 2 + 24px)); }
+.hero-text p { max-width: 30em; margin: 16px 0 32px; font-size: 18px; }
+.hero-photo { position: relative; background: var(--cream); }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.button-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; padding-top: 16px; border-top: 1px solid var(--charcoal); }
+.steps h3::before { content: counter(step) ". "; }
+.steps p { margin-top: 6px; color: var(--muted); }
+
+.for-shops { background: var(--cream); }
+.for-shops .container { display: grid; grid-template-columns: 5fr 6fr; gap: 56px; align-items: center; padding-top: 64px; padding-bottom: 64px; }
+.for-shops img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+.for-shops ul { margin: 16px 0 28px; padding-left: 20px; }
+.for-shops li { margin-bottom: 6px; }
+
+/* ---------- 11. Login page ---------- */
+.auth { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 73px); }
+.auth-photo { position: relative; background: var(--cream); }
+.auth-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.auth-form { width: 100%; max-width: 460px; margin: 0 auto; padding: 56px 24px; }
+.auth-form h1 { margin-bottom: 24px; font-size: 32px; }
+.auth-foot { margin-top: 24px; }
+.row-between { display: flex; justify-content: flex-end; margin: -8px 0 20px; }
+
+/* ---------- 12. Smaller screens ---------- */
+@media (max-width: 900px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 8px;
+    padding: 8px 24px 24px; background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .nav-panel.open { display: flex; }
+  .nav-links { flex-direction: column; gap: 0; }
+  .nav-links a { width: 100%; min-height: 48px; }
+  .nav-account { flex-wrap: wrap; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-photo { order: -1; aspect-ratio: 4 / 3; }
+  .hero-text { padding: 32px 24px 0; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .for-shops .container { grid-template-columns: 1fr; gap: 28px; }
+  .auth { grid-template-columns: 1fr; min-height: 0; }
+  .auth-photo { display: none; }
+  .auth-form { padding: 32px 16px 56px; }
+}
+@media (max-width: 700px) {
+  .container { padding: 0 16px; }
+  .hero-text { padding: 28px 16px 0; }
+  .section { padding-top: 48px; padding-bottom: 48px; }
+  .design-grid { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .design-card h3 { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .steps { grid-template-columns: 1fr; gap: 20px; }
+  .button-row .btn { width: 100%; }
+}
+
+/* HCI: accessibility - respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}
